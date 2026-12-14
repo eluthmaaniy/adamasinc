@@ -10,8 +10,8 @@ document.getElementById('show-more-skills').addEventListener('click', function(e
   this.classList.add('hidden');
 });
 
-// Featured Swiper autoplay
-const featuredSwiper = new Swiper(".featured-swiper", {
+// Featured Swiper autoplay (only on pages that include the carousel)
+const featuredSwiper = typeof Swiper !== "undefined" && document.querySelector(".featured-swiper") ? new Swiper(".featured-swiper", {
   slidesPerView: 1,
   spaceBetween: 16,
   loop: true,
@@ -29,10 +29,11 @@ const featuredSwiper = new Swiper(".featured-swiper", {
       spaceBetween: 24,
     },
   },
-});
+}) : null;
 
 // Order by functionality
-document.getElementById('orderBy').addEventListener('change', function() {
+const orderBy = document.getElementById('orderBy');
+if (orderBy) orderBy.addEventListener('change', function() {
   const value = this.value;
   const grid = document.getElementById('portfolioGrid');
   const items = Array.from(grid.children);
